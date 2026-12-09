@@ -69,12 +69,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_EXPO }}
           className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#DCE5DD] bg-[#EEF3EE] min-h-[260px]"
         >
-          <FarmImage
-            src="/src/assets/images/togo_farm_team_1796809664299.jpg"
-            alt="Équipe d’agriculteurs et agronomes d’Opp’s Farm au Togo sur les parcelles de poivrons"
-            priority
-            className="w-full h-full object-cover"
-          />
+          <div className="flex w-full h-full min-h-[260px] items-center justify-center bg-[#16422C] p-8 sm:p-10">
+            <img
+              src="/assets/aistudio/opps-farm-logo-cropped.jpg"
+              alt="Logo Opp’s Farm"
+              className="w-52 h-52 sm:w-64 sm:h-64 rounded-full object-cover shadow-xl border-4 border-white/15"
+            />
+          </div>
         </motion.div>
       </section>
 
