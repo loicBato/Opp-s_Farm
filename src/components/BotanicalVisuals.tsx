@@ -188,6 +188,22 @@ export function ProductIllustration({
           <path d="M96 132L76 112L86 144Z" fill="#92400E" />
         </svg>
       );
+    case 'pig':
+      return (
+        <svg viewBox="0 0 320 240" className={className} aria-hidden="true">
+          <rect width="320" height="240" fill="#F4EFEA" />
+          <ellipse cx="158" cy="142" rx="82" ry="52" fill="#D99A9A" />
+          <circle cx="225" cy="110" r="38" fill="#E3ADAD" />
+          <ellipse cx="250" cy="112" rx="24" ry="18" fill="#C98282" />
+          <circle cx="244" cy="108" r="3" fill="#6B4040" />
+          <circle cx="257" cy="108" r="3" fill="#6B4040" />
+          <path d="M218 78L206 48L232 74Z" fill="#C98282" />
+          <path d="M238 76L258 52L256 82Z" fill="#C98282" />
+          <circle cx="218" cy="104" r="3.5" fill="#14231B" />
+          <path d="M122 184V208M184 184V208" stroke="#A35F5F" strokeWidth="8" strokeLinecap="round" />
+          <path d="M82 138C58 128 52 112 62 98C76 110 88 118 94 132Z" fill="#C98282" />
+        </svg>
+      );
     case 'eggs':
       return (
         <svg viewBox="0 0 320 240" className={className} aria-hidden="true">

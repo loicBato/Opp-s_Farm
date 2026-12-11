@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { CheckCircle2, Clock, FileText, GraduationCap, Sprout, Upload, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, FileText, GraduationCap, Sprout, Upload, X } from 'lucide-react';
 import { motion } from 'motion/react';
 // import { INTERNSHIP_TRACKS } from '../data/farmData';
 import { PageRoute } from '../types/farm';
@@ -7,23 +7,58 @@ import { FarmImage } from '../components/BotanicalVisuals';
 import {
   AntiSpamAndConsentFields,
   FormErrorBanner,
-  FormSuccessPanel,
-  SubmissionConfirmation,
   generateCaptchaPair,
 } from '../components/FormHelpers';
 
 interface StagesPageProps {
   onNavigate: (route: PageRoute) => void;
+  showApplicationForm?: boolean;
 }
 
-export function StagesPage({ onNavigate }: StagesPageProps) {
-  const formRef = useRef<HTMLElement | null>(null);
+function encodeFileAsBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== 'string') {
+        reject(new Error('Impossible de lire le fichier CV.'));
+        return;
+      }
+      resolve(reader.result.slice(reader.result.indexOf(',') + 1));
+    };
+    reader.onerror = () => reject(reader.error || new Error('Impossible de lire le fichier CV.'));
+    reader.readAsDataURL(file);
+  });
+}
 
+const EDUCATION_LEVELS = [
+  'BEPC',
+  'CAP',
+  'Baccalauréat',
+  'BTS',
+  'BTSA',
+  'Licence 1',
+  'Licence 2',
+  'Licence 3',
+  'Master 1',
+  'Master 2',
+  'Doctorat',
+  'Autre niveau',
+];
+
+const INTERNSHIP_DURATIONS = [
+  '3 mois',
+  '6 mois',
+  '9 mois',
+  '12 mois',
+  'Plus de 12 mois',
+];
+
+export function StagesPage({ onNavigate, showApplicationForm = false }: StagesPageProps) {
   const [fullName, setFullName] = useState('');
   const [contact, setContact] = useState('');
   const [educationLevel, setEducationLevel] = useState('');
   const [internshipType, setInternshipType] = useState('Stage en agronomie');
-  const [duration, setDuration] = useState('2 à 3 mois');
+  const [duration, setDuration] = useState('');
   const [message, setMessage] = useState('');
   const [cvFile, setCvFile] = useState<File | null>(null);
 
@@ -34,9 +69,20 @@ export function StagesPage({ onNavigate }: StagesPageProps) {
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [confirmation, setConfirmation] = useState<SubmissionConfirmation | null>(null);
-
-
+  const trimmedContact = contact.trim();
+  const isContactValid =
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedContact) ||
+    /^[+\d\s().-]{7,22}$/.test(trimmedContact);
+  const canSubmit =
+    fullName.trim().length >= 2 &&
+    isContactValid &&
+    educationLevel.length > 0 &&
+    internshipType.trim().length >= 2 &&
+    duration.length > 0 &&
+    message.trim().length >= 10 &&
+    Number(captchaAnswer) === captchaPair.left + captchaPair.right &&
+    consent &&
+    !submitting;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -70,7 +116,7 @@ export function StagesPage({ onNavigate }: StagesPageProps) {
       setErrorMsg('Veuillez renseigner votre nom complet.');
       return;
     }
-    if (!contact.trim() || contact.trim().length < 6) {
+    if (!isContactValid) {
       setErrorMsg('Veuillez renseigner un téléphone ou une adresse e-mail valide.');
       return;
     }
@@ -115,6 +161,7 @@ export function StagesPage({ onNavigate }: StagesPageProps) {
           cvFileName: cvFile?.name || '',
           cvFileSize: cvFile?.size || 0,
           cvFileType: cvFile?.type || '',
+          cvFileDataBase64: cvFile ? await encodeFileAsBase64(cvFile) : '',
           honeypot,
           captchaLeft: captchaPair.left,
           captchaRight: captchaPair.right,
@@ -127,12 +174,11 @@ export function StagesPage({ onNavigate }: StagesPageProps) {
         setErrorMsg(data.error || 'Une erreur est survenue lors de l’envoi.');
         return;
       }
-      setConfirmation({
+      sessionStorage.setItem('stageApplicationConfirmation', JSON.stringify({
         referenceId: data.referenceId,
         message: data.message,
-        mailtoUrl: data.mailtoUrl,
-        destinationEmail: data.destinationEmail,
-      });
+      }));
+      onNavigate('/candidature-confirmee');
     } catch {
       setErrorMsg('Impossible de joindre le serveur pour le moment. Réessayez ou contactez-nous par WhatsApp.');
     } finally {
@@ -140,56 +186,73 @@ export function StagesPage({ onNavigate }: StagesPageProps) {
     }
   };
 
-  const resetForm = () => {
-    setFullName('');
-    setContact('');
-    setEducationLevel('');
-    setMessage('');
-    setCvFile(null);
-    setCaptchaAnswer('');
-    setCaptchaPair(generateCaptchaPair());
-    setConsent(false);
-    setConfirmation(null);
-    setErrorMsg(null);
-  };
-
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 md:py-16 space-y-16">
-      {/* Header Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-7 flex flex-col justify-center space-y-4"
-        >
-          <p className="text-sm font-medium text-[#286E4B]">Accueil de stagiaires</p>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#14231B] text-balance">
-            Préparez votre avenir agricole au cœur d’une exploitation active.
+    <div
+      className={`max-w-[1200px] mx-auto px-4 sm:px-6 ${
+        showApplicationForm ? 'py-5 md:py-8 space-y-5' : 'py-10 md:py-16 space-y-16'
+      }`}
+    >
+      {showApplicationForm ? (
+        <section className="border-b border-[#DCE5DD] pb-4">
+          <button
+            type="button"
+            onClick={() => onNavigate('/stages')}
+            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-[#286E4B] hover:text-[#16422C]"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Retour aux stages</span>
+          </button>
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#14231B]">
+            Candidature de stage
           </h1>
-          <p className="text-base text-[#3B5245] leading-relaxed max-w-2xl">
-            Opp’s Farm accueille tout au long de l’année des élèves de lycées agricoles, étudiants
-            en agronomie ou zootechnie et candidats à la spécialisation pratique.
+          <p className="mt-1 text-sm text-[#486253]">
+            Complétez les informations et joignez votre CV si vous en avez un.
           </p>
-        </motion.div>
+        </section>
+      ) : (
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 flex flex-col justify-center space-y-4"
+          >
+            <p className="text-sm font-medium text-[#286E4B]">Accueil de stagiaires</p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#14231B] text-balance">
+              Préparez votre avenir agricole au cœur d’une exploitation active.
+            </h1>
+            <p className="text-base text-[#3B5245] leading-relaxed max-w-2xl">
+              Opp’s Farm accueille tout au long de l’année des élèves de lycées agricoles, étudiants en agronomie ou zootechnie et candidats à la spécialisation pratique.
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('/candidature-stage')}
+              className="min-h-[46px] self-start inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#16422C] text-white text-sm font-semibold hover:bg-[#1E563A] transition-colors"
+            >
+              <span>Déposer une demande de stage</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 rounded-2xl overflow-hidden border border-[#DCE5DD] bg-[#EEF3EE] min-h-[240px]"
-        >
-          <div className="flex w-full h-full min-h-[240px] items-center justify-center bg-[#16422C] p-10">
-            <img
-              src="/assets/aistudio/opps-farm-logo-cropped.jpg"
-              alt="Logo Opp’s Farm"
-              className="w-44 h-44 sm:w-52 sm:h-52 rounded-full object-cover shadow-xl"
-            />
-          </div>
-        </motion.div>
-      </section>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 rounded-2xl overflow-hidden border border-[#DCE5DD] bg-[#EEF3EE] min-h-[240px]"
+          >
+            <div className="flex w-full h-full min-h-[240px] items-center justify-center bg-[#16422C] p-10">
+              <img
+                src="/assets/aistudio/opps-farm-logo-cropped.jpg"
+                alt="Logo Opp’s Farm"
+                className="w-44 h-44 sm:w-52 sm:h-52 rounded-full object-cover shadow-xl"
+              />
+            </div>
+          </motion.div>
+        </section>
+      )}
 
       {/* Admission ouverte aux profils agricoles ou agroalimentaires */}
+      {!showApplicationForm && (
       <section className="space-y-8 border-t border-[#DCE5DD] pt-12">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -242,32 +305,11 @@ export function StagesPage({ onNavigate }: StagesPageProps) {
           </div>
         </motion.div>
       </section>
+      )}
 
-      {/* Internship Application Form (EF-19, EF-20, EF-26 to EF-29) */}
-      <section
-        ref={formRef}
-        id="candidature-stage"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-[#DCE5DD] pt-12"
-      >
-        <div className="lg:col-span-5 space-y-4">
-          <p className="text-sm font-medium text-[#286E4B]">Candidature en ligne</p>
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#14231B]">
-            Déposer votre candidature de stage
-          </h2>
-          <p className="text-sm sm:text-base text-[#3B5245] leading-relaxed">
-            Indiquez votre niveau d’études, la période souhaitée et joignez votre CV si vous en
-            disposez. Notre coordinatrice étudie chaque candidature sous 5 jours ouvrés.
-          </p>
-        </div>
-
-        <div className="lg:col-span-7">
-          {confirmation ? (
-            <FormSuccessPanel
-              confirmation={confirmation}
-              onReset={resetForm}
-              whatsappSummary={`Bonjour Opp's Farm, je viens de déposer une candidature de stage (${confirmation.referenceId}) : ${internshipType} (${duration}). Nom : ${fullName}.`}
-            />
-          ) : (
+      {showApplicationForm ? (
+      <section id="candidature-stage" className="mx-auto w-full max-w-3xl">
+        <div>
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -312,30 +354,36 @@ export function StagesPage({ onNavigate }: StagesPageProps) {
                   <label htmlFor="stage-level" className="block text-sm font-medium text-[#14231B]">
                     Niveau d’études <span className="text-red-700">*</span>
                   </label>
-                  <input
+                  <select
                     id="stage-level"
-                    type="text"
                     required
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
-                    placeholder="Ex. Licence 3 Agronomie / BTSA"
                     className="w-full px-3.5 py-2.5 rounded-lg border border-[#C6D4C8] bg-[#FAFBF9] text-sm text-[#14231B] focus:outline-none focus:ring-2 focus:ring-[#16422C]"
-                  />
+                  >
+                    <option value="" disabled>Choisir un niveau d’études</option>
+                    {EDUCATION_LEVELS.map((level) => (
+                      <option key={level} value={level}>{level}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div className="space-y-1.5">
                   <label htmlFor="stage-duration" className="block text-sm font-medium text-[#14231B]">
                     Durée souhaitée <span className="text-red-700">*</span>
                   </label>
-                  <input
+                  <select
                     id="stage-duration"
-                    type="text"
                     required
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
-                    placeholder="Ex. 3 mois (mars à mai)"
                     className="w-full px-3.5 py-2.5 rounded-lg border border-[#C6D4C8] bg-[#FAFBF9] text-sm text-[#14231B] focus:outline-none focus:ring-2 focus:ring-[#16422C]"
-                  />
+                  >
+                    <option value="" disabled>Choisir une durée</option>
+                    {INTERNSHIP_DURATIONS.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
@@ -421,15 +469,36 @@ export function StagesPage({ onNavigate }: StagesPageProps) {
 
               <button
                 type="submit"
-                disabled={submitting}
-                className="min-h-[46px] w-full sm:w-auto px-6 py-3 rounded-lg bg-[#16422C] text-white text-sm font-semibold hover:bg-[#1E563A] disabled:opacity-60 transition-colors"
+                disabled={!canSubmit}
+                className="min-h-[46px] w-full sm:w-auto px-6 py-3 rounded-lg bg-[#16422C] text-white text-sm font-semibold hover:bg-[#1E563A] disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
               >
                 {submitting ? 'Envoi en cours...' : 'Envoyer ma candidature de stage'}
               </button>
             </form>
-          )}
         </div>
       </section>
+      ) : (
+        <section className="border-t border-[#DCE5DD] pt-10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-xl bg-[#EEF3EE] border border-[#DCE5DD] p-6 sm:p-8">
+            <div className="space-y-2">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#14231B]">
+                Prêt à présenter votre projet ?
+              </h2>
+              <p className="text-sm text-[#486253]">
+                Remplissez le formulaire de candidature et joignez votre CV si vous en avez un.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/candidature-stage')}
+              className="min-h-[46px] shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#16422C] text-white text-sm font-semibold hover:bg-[#1E563A] transition-colors"
+            >
+              <span>Remplir le formulaire de candidature</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

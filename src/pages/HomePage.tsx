@@ -22,6 +22,7 @@ import {
 } from '../data/farmData';
 import { PageRoute } from '../types/farm';
 import { FarmImage, OppsFarmLogo, ProductIllustration } from '../components/BotanicalVisuals';
+import tiktokLogo from '../assets/R.png';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, options?: { photoIndex?: number }) => void;
@@ -49,24 +50,22 @@ const ACTIVITIES: {
     number: '01',
     title: 'Cultures fruitières & maraîchères',
     summary:
-      'Papayes en production phare, bananes douces, bananes plantains, oignons, betteraves, poivrons et ciboulettes récoltés à maturité.',
+      'Fruits et cultures bio, frais et locaux : papayes, bananes, oignons, betteraves, poivrons et ciboulettes récoltés à maturité chez Opp’s Farm.',
     route: '/cultures',
     ctaLabel: 'Voir les cultures',
     image: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.28_f9ec0eed.jpeg',
     imageAlt: 'Verger de papayers en pleine production chez Opp’s Farm',
   },
-  /*
   {
     number: '02',
     title: 'Élevage responsable en plein air',
     summary:
-      'Poulets fermiers, œufs extra-frais, pintades, caprins et lapins élevés dans le respect du bien-être animal et avec des rations locales.',
+      'Poules, poulets fermiers, pintades, porcs de différentes variétés et chèvres élevés dans le respect du bien-être animal avec des rations locales.',
     route: '/elevage',
     ctaLabel: 'Découvrir l’élevage',
-    image: '/assets/aistudio/opps-farm-elevage.jpg',
-    imageAlt: 'Poulets fermiers et chèvres en plein air à Opp’s Farm au Togo',
+    image: '/src/assets/poultry.jpg',
+    imageAlt: 'Poules, pintades, porcs et chèvres élevés à Opp’s Farm au Togo',
   },
-  */
   {
     number: '03',
     title: 'Accueil de stagiaires & étudiants',
@@ -253,7 +252,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               transition={{ duration: 0.55, delay: 0.32, ease: EASE_OUT_EXPO }}
               className="text-sm sm:text-lg text-[#E6EFE8] leading-relaxed max-w-xl"
             >
-              Des cultures à l’élevage, jusqu’à l’accueil de stagiaires : une ferme engagée au
+              De la production végétale à la production animale, jusqu’à l’accueil de stagiaires : une ferme engagée au
               Togo, proche de vous et de la nature.
             </motion.p>
 
@@ -292,6 +291,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   aria-hidden="true"
                 />
               </motion.button>
+
+              <motion.a
+                href={FARM_INFO.socials.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Suivre Opp’s Farm sur TikTok (${FARM_INFO.socials.tiktokHandle})`}
+                title="Ouvrir le profil TikTok d’Opp’s Farm"
+                whileHover={{ y: -2, scale: 1.015 }}
+                whileTap={{ scale: 0.98 }}
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-white/45 bg-black/30 text-white text-sm font-medium hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <img src={tiktokLogo} alt="" className="w-5 h-5 object-contain" />
+                <span>TikTok · {FARM_INFO.socials.tiktokHandle}</span>
+              </motion.a>
             </motion.div>
 
             <motion.div

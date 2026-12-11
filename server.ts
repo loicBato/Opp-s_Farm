@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import fs from 'fs';
+import nodemailer from 'nodemailer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -10,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3001);
-const FARM_DESTINATION_EMAIL = process.env.FARM_CONTACT_EMAIL || 'contact@oppsfarm.com';
+const FARM_DESTINATION_EMAIL = process.env.FARM_CONTACT_EMAIL || 'infooppsfarm@gmail.com';
 
 // Simple in-memory rate limiter for anti-spam protection (EF-29)
 const submissionWindowMs = 15 * 60 * 1000;
@@ -40,28 +41,6 @@ function isValidEmailOrPhone(value: string): boolean {
   return emailRegex.test(value) || phoneRegex.test(value);
 }
 
-function isSafeHttpsUrl(rawUrl: string): boolean {
-  try {
-    const parsed = new URL(rawUrl);
-    if (parsed.protocol !== 'https:') return false;
-    const host = parsed.hostname.toLowerCase();
-    if (
-      host === 'localhost' ||
-      host === '127.0.0.1' ||
-      host === '::1' ||
-      host.startsWith('10.') ||
-      host.startsWith('192.168.') ||
-      host.startsWith('169.254.') ||
-      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
-    ) {
-      return false;
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 interface FormPayload {
   formType?: unknown;
   fullName?: unknown;
@@ -80,11 +59,12 @@ interface FormPayload {
   cvFileName?: unknown;
   cvFileSize?: unknown;
   cvFileType?: unknown;
+  cvFileDataBase64?: unknown;
 }
 
 async function createServer() {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '8mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });
@@ -176,6 +156,9 @@ async function createServer() {
 
     let summaryTitle = 'Demande de contact';
     const extraLines: string[] = [];
+    let cvAttachment:
+      | { filename: string; content: string; content_type: string }
+      | undefined;
 
     if (formType === 'contact') {
       const subject = cleanString(body.subject, 160);
@@ -205,7 +188,8 @@ async function createServer() {
       const duration = cleanString(body.duration, 80);
       const cvFileName = cleanString(body.cvFileName, 180);
       const cvFileSize = Number(body.cvFileSize || 0);
-      const cvFileType = cleanString(body.cvFileType, 120);
+      const cvFileDataBase64 =
+        typeof body.cvFileDataBase64 === 'string' ? body.cvFileDataBase64 : '';
 
       if (educationLevel.length < 2) {
         res.status(400).json({
@@ -241,17 +225,41 @@ async function createServer() {
       }
       if (cvFileName) {
         const lowerName = cvFileName.toLowerCase();
-        const allowedExt =
-          lowerName.endsWith('.pdf') || lowerName.endsWith('.doc') || lowerName.endsWith('.docx');
-        if (!allowedExt || cvFileSize > 5 * 1024 * 1024) {
+        const extension = path.extname(lowerName);
+        const contentTypeByExtension: Record<string, string> = {
+          '.pdf': 'application/pdf',
+          '.doc': 'application/msword',
+          '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        };
+        const contentType = contentTypeByExtension[extension];
+        const cvBuffer = Buffer.from(cvFileDataBase64, 'base64');
+        if (
+          !contentType ||
+          cvFileSize < 1 ||
+          cvFileSize > 5 * 1024 * 1024 ||
+          !/^[A-Za-z0-9+/]+={0,2}$/.test(cvFileDataBase64) ||
+          cvBuffer.byteLength !== cvFileSize
+        ) {
           res.status(400).json({
             ok: false,
             field: 'cvFile',
-            error: 'Le CV doit être un fichier PDF, DOC ou DOCX de moins de 5 Mo.',
+            error: 'Le CV doit être un fichier PDF, DOC ou DOCX valide de moins de 5 Mo.',
           });
           return;
         }
-        extraLines.push(`CV joint : ${cvFileName} (${cvFileType || 'document'})`);
+        cvAttachment = {
+          filename: path.basename(cvFileName).replace(/[^a-zA-Z0-9._-]/g, '_'),
+          content: cvFileDataBase64,
+          content_type: contentType,
+        };
+        extraLines.push(`CV joint : ${cvAttachment.filename}`);
+      } else if (cvFileDataBase64) {
+        res.status(400).json({
+          ok: false,
+          field: 'cvFile',
+          error: 'Le nom du fichier CV est manquant.',
+        });
+        return;
       }
 
       summaryTitle = `Candidature de stage : ${internshipType}`;
@@ -269,45 +277,48 @@ async function createServer() {
       `Message :\n${message}`,
     ].join('\n');
 
-    // Optional forwarding via configured HTTPS webhook or Resend API if secrets exist
-    const resendApiKey = process.env.RESEND_API_KEY;
-    if (resendApiKey) {
-      try {
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${resendApiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: process.env.RESEND_FROM_EMAIL || 'Opp’s Farm <onboarding@resend.dev>',
-            to: [FARM_DESTINATION_EMAIL],
-            subject: `[Opp's Farm] ${summaryTitle} (${referenceId})`,
-            text: emailBodyText,
-          }),
-        });
-      } catch (err) {
-        console.error('Email forwarding error:', err);
-      }
-    } else if (process.env.FORM_WEBHOOK_URL && isSafeHttpsUrl(process.env.FORM_WEBHOOK_URL)) {
-      try {
-        await fetch(process.env.FORM_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            referenceId,
-            formType,
-            destination: FARM_DESTINATION_EMAIL,
-            fullName,
-            contact,
-            extraLines,
-            message,
-            submittedAt: new Date().toISOString(),
-          }),
-        });
-      } catch (err) {
-        console.error('Webhook forwarding error:', err);
-      }
+    const gmailUser = cleanString(process.env.GMAIL_USER, 254);
+    const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '') || '';
+    if (!gmailUser || !gmailAppPassword) {
+      res.status(503).json({
+        ok: false,
+        error: 'L’envoi par Gmail n’est pas encore configuré. Merci de nous contacter par WhatsApp.',
+      });
+      return;
+    }
+
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: gmailUser,
+        pass: gmailAppPassword,
+      },
+    });
+
+    try {
+      await transporter.sendMail({
+        from: { name: "Opp's Farm", address: gmailUser },
+        to: FARM_DESTINATION_EMAIL,
+        replyTo: contact.includes('@') ? contact : undefined,
+        subject: `[Opp's Farm] ${summaryTitle} (${referenceId})`,
+        text: emailBodyText,
+        attachments: cvAttachment
+          ? [
+              {
+                filename: cvAttachment.filename,
+                content: Buffer.from(cvAttachment.content, 'base64'),
+                contentType: cvAttachment.content_type,
+              },
+            ]
+          : [],
+      });
+    } catch (err) {
+      console.error('Gmail delivery failed:', err);
+      res.status(502).json({
+        ok: false,
+        error: 'Gmail n’a pas pu envoyer la demande. Vérifiez la configuration ou contactez-nous par WhatsApp.',
+      });
+      return;
     }
 
     const mailtoUrl = `mailto:${encodeURIComponent(FARM_DESTINATION_EMAIL)}?subject=${encodeURIComponent(

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FarmProduct } from '../types/farm';
-import { buildWhatsAppUrl } from '../data/farmData';
+import { buildProductInquiryMessage, buildWhatsAppUrl } from '../data/farmData';
 import { FarmImage, ProductIllustration } from './BotanicalVisuals';
 
 interface ProductCatalogSectionProps {
@@ -107,7 +107,7 @@ export function ProductCatalogSection({
                   src={spotlightProduct.photoUrl}
                   alt={spotlightProduct.name}
                   priority
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               ) : (
                 <ProductIllustration kind={spotlightProduct.illustration} className="w-full h-full" />
@@ -119,6 +119,16 @@ export function ProductCatalogSection({
             <p className="text-xs font-semibold text-[#B85D19]">
               Culture mise en avant · {spotlightProduct.category}
             </p>
+            <div className="flex flex-wrap gap-2" aria-label="Qualités du produit">
+              {['Bio', 'Frais', 'Local'].map((quality) => (
+                <span
+                  key={quality}
+                  className="rounded-full border border-[#BFD3C4] bg-white px-3 py-1 text-xs font-semibold text-[#286E4B]"
+                >
+                  {quality}
+                </span>
+              ))}
+            </div>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#14231B]">
               {spotlightProduct.name}
             </h2>
@@ -142,7 +152,7 @@ export function ProductCatalogSection({
                       <FarmImage
                         src={imgUrl}
                         alt={`${spotlightProduct.name} photo ${idx + 2}`}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-center"
                       />
                     </button>
                   </div>
@@ -159,7 +169,7 @@ export function ProductCatalogSection({
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <motion.a
                 href={buildWhatsAppUrl(
-                  `Bonjour Opp's Farm, je souhaite commander ou demander le prix pour votre production phare : ${spotlightProduct.name}.`
+                  buildProductInquiryMessage(spotlightProduct)
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -233,7 +243,7 @@ export function ProductCatalogSection({
           >
             {filteredProducts.map((product, idx) => {
               const whatsappHref = buildWhatsAppUrl(
-                `Bonjour Opp's Farm, je souhaite commander ou demander le prix pour : ${product.name}.`
+                buildProductInquiryMessage(product)
               );
               return (
                 <motion.article
@@ -259,7 +269,7 @@ export function ProductCatalogSection({
                         <FarmImage
                           src={product.photoUrl}
                           alt={product.name}
-                          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                         />
                       ) : (
                         <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105">
@@ -276,6 +286,18 @@ export function ProductCatalogSection({
                         <span aria-hidden="true">·</span>
                         <span className="truncate">{product.packaging}</span>
                       </div>
+                      {product.department === 'cultures' && (
+                        <div className="flex flex-wrap gap-1.5" aria-label="Qualités du produit">
+                          {['Bio', 'Frais', 'Local'].map((quality) => (
+                            <span
+                              key={quality}
+                              className="rounded-md border border-[#286E4B] bg-[#EEF3EE] px-3 py-1.5 text-xs font-bold text-[#16422C]"
+                            >
+                              {quality}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       <h2 className="font-display text-lg font-semibold text-[#14231B] leading-snug">
                         <button
                           type="button"

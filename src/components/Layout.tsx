@@ -14,7 +14,7 @@ interface LayoutProps {
 const NAV_ITEMS: { route: PageRoute; label: string }[] = [
   { route: '/', label: 'Accueil' },
   { route: '/cultures', label: 'Cultures' },
-  // { route: '/elevage', label: 'Élevage' },
+  { route: '/elevage', label: 'Élevage' },
   { route: '/stages', label: 'Stages' },
   { route: '/a-propos', label: 'À propos' },
 ];
@@ -167,10 +167,10 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
 
       {/* Footer (EF-04, EF-31, ENF-09) */}
       <footer className="bg-[#0D281A] text-[#E6EFE8] border-t border-[#1E4731]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 md:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-8 lg:gap-10">
             {/* Brand & Story */}
-            <div className="space-y-4">
+            <div className="col-span-2 lg:col-span-1 space-y-3 sm:space-y-4">
               <div className="flex items-center gap-3">
                 <OppsFarmLogo className="w-9 h-9 shrink-0" />
                 <span className="font-display text-xl font-semibold text-white">Opp’s Farm</span>
@@ -184,9 +184,9 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
             </div>
 
             {/* Navigation Links */}
-            <div>
-              <h2 className="text-sm font-semibold text-white mb-4">Navigation</h2>
-              <ul className="space-y-2.5 text-sm text-[#BFD3C4]">
+            <div className="min-w-0">
+              <h2 className="text-sm font-semibold text-white mb-3 sm:mb-4">Navigation</h2>
+              <ul className="space-y-2 text-xs sm:text-sm text-[#BFD3C4]">
                 {[
                   { route: '/' as PageRoute, label: 'Accueil' },
                   { route: '/cultures' as PageRoute, label: 'Cultures' },
@@ -212,12 +212,12 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
             </div>
 
             {/* Coordinates */}
-            <div>
-              <h2 className="text-sm font-semibold text-white mb-4">Coordonnées</h2>
-              <ul className="space-y-3 text-sm text-[#BFD3C4]">
+            <div className="min-w-0">
+              <h2 className="text-sm font-semibold text-white mb-3 sm:mb-4">Coordonnées</h2>
+              <ul className="space-y-3 text-xs sm:text-sm text-[#BFD3C4]">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#95D5B2]" aria-hidden="true" />
-                  <span>{FARM_INFO.address}</span>
+                  <span className="min-w-0 break-words">{FARM_INFO.address}</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 shrink-0 text-[#95D5B2]" aria-hidden="true" />
@@ -227,7 +227,7 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 shrink-0 text-[#95D5B2]" aria-hidden="true" />
-                  <a href={`mailto:${FARM_INFO.email}`} className="hover:text-white">
+                  <a href={`mailto:${FARM_INFO.email}`} className="min-w-0 break-all hover:text-white">
                     {FARM_INFO.email}
                   </a>
                 </li>
@@ -235,7 +235,7 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
             </div>
 
             {/* Hours & Socials */}
-            <div className="space-y-5">
+            <div className="col-span-2 md:col-span-2 lg:col-span-1 space-y-5">
               <div>
                 <h2 className="text-sm font-semibold text-white mb-3">Horaires d’ouverture</h2>
                 <ul className="space-y-1.5 text-sm text-[#BFD3C4]">
@@ -266,7 +266,7 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
             </div>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-[#1E4731] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9BB7A2]">
+          <div className="mt-8 sm:mt-12 pt-5 sm:pt-6 border-t border-[#1E4731] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-[#9BB7A2]">
             <p>© {new Date().getFullYear()} Opp’s Farm. Tous droits réservés.</p>
             <div className="flex items-center gap-6">
               <a

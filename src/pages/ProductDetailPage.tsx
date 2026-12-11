@@ -9,7 +9,12 @@ import {
   Sprout,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { FARM_INFO, FARM_PRODUCTS, buildWhatsAppUrl } from '../data/farmData';
+import {
+  FARM_INFO,
+  FARM_PRODUCTS,
+  buildProductInquiryMessage,
+  buildWhatsAppUrl,
+} from '../data/farmData';
 import { FarmProduct, PageRoute } from '../types/farm';
 import { FarmImage, ProductIllustration } from '../components/BotanicalVisuals';
 
@@ -82,7 +87,7 @@ export function ProductDetailPage({
 
   const currentSlide = mediaSlides[activeIndex] || mediaSlides[0];
   const whatsappHref = buildWhatsAppUrl(
-    `Bonjour Opp's Farm, je souhaite commander ou demander un devis pour : ${product.name} (${product.packaging}).`
+    buildProductInquiryMessage(product)
   );
 
   return (
