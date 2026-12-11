@@ -5,8 +5,9 @@ import { PageRoute, StaticPageRoute } from './types/farm';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { CulturesPage } from './pages/CulturesPage';
-// import { ElevagePage } from './pages/ElevagePage';
+import { ElevagePage } from './pages/ElevagePage';
 import { StagesPage } from './pages/StagesPage';
+import { StageApplicationSuccessPage } from './pages/StageApplicationSuccessPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
@@ -15,8 +16,10 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 const VALID_STATIC_ROUTES: StaticPageRoute[] = [
   '/',
   '/cultures',
-  // '/elevage',
+  '/elevage',
   '/stages',
+  '/candidature-stage',
+  '/candidature-confirmee',
   '/a-propos',
   '/contact',
   '/mentions-legales',
@@ -116,10 +119,14 @@ export default function App() {
         return <HomePage onNavigate={navigate} />;
       case '/cultures':
         return <CulturesPage onNavigate={navigate} />;
-      // case '/elevage':
-      //   return <ElevagePage onNavigate={navigate} />;
+      case '/elevage':
+        return <ElevagePage onNavigate={navigate} />;
       case '/stages':
         return <StagesPage onNavigate={navigate} />;
+      case '/candidature-stage':
+        return <StagesPage onNavigate={navigate} showApplicationForm />;
+      case '/candidature-confirmee':
+        return <StageApplicationSuccessPage onNavigate={navigate} />;
       case '/a-propos':
         return <AboutPage onNavigate={navigate} />;
       case '/contact':

@@ -1,3 +1,20 @@
+import maradona1 from '../assets/fruits/papayes/maradona/1.jpg';
+import maradona2 from '../assets/fruits/papayes/maradona/2.jpg';
+import maradona3 from '../assets/fruits/papayes/maradona/3.jpg';
+import solo1 from '../assets/fruits/papayes/solo/1.jpg';
+import solo2 from '../assets/fruits/papayes/solo/2.jpg';
+import vega1 from '../assets/fruits/papayes/vega/1.jpg';
+import vega2 from '../assets/fruits/papayes/vega/2.jpg';
+import redRoyal1 from '../assets/fruits/papayes/red-royal/1.jpg';
+import redRoyal2 from '../assets/fruits/papayes/red-royal/2.jpg';
+import poulePoulet1 from '../assets/poultry.jpg';
+import pintade1 from '../assets/elevage/pintades/1.jpg';
+import porcLargeWhite1 from '../assets/elevage/porcs/large-white/1.jpg';
+import porcLandrace1 from '../assets/elevage/porcs/landrace/1.jpg';
+import porcDuroc1 from '../assets/elevage/porcs/duroc/1.jpg';
+import chevre1 from '../assets/elevage/chevres/1.jpg';
+import compostFumier1 from '../assets/elevage/compost/1.jpg';
+
 import {
   FarmProduct,
   GalleryPhoto,
@@ -15,7 +32,7 @@ export const FARM_INFO = {
   phoneDisplay: '+22896701572',
   phoneHref: 'tel:+22896701572',
   whatsappNumber: '22896701572',
-  email: 'infoppsfarm@gmail.com',
+  email: 'infooppsfarm@gmail.com',
   address: 'Vers Agbélouvé, Région Maritime, Togo',
   cityRegion: 'Région Maritime · Togo',
   gpsCoordinates: '6°25\'38" N · 1°13\'12" E',
@@ -34,26 +51,50 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${FARM_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export function buildProductInquiryMessage(
+  product: Pick<FarmProduct, 'name' | 'packaging'>
+): string {
+  return [
+    "Bonjour Opp's Farm,",
+    '',
+    'Demande : Informations, disponibilité et prix',
+    `Article : ${product.name}`,
+    `Conditionnement : ${product.packaging}`,
+    'Nom : [à compléter]',
+    'Téléphone : [à compléter]',
+  ].join('\n');
+}
+
 export const PAGE_METADATA: Record<StaticPageRoute, { title: string; description: string }> = {
   '/': {
     title: "Opp's Farm Togo",
     description:
-      "Ferme agricole au Togo : papayes, bananes, légumes frais, élevage responsable et accueil de stagiaires en agronomie chez Opp's Farm.",
+      "Ferme agricole au Togo : fruits et cultures bio, frais et locaux comme les papayes et bananes, élevage responsable et accueil de stagiaires en agronomie chez Opp's Farm.",
   },
   '/cultures': {
     title: "Opp's Farm Togo",
     description:
-      "Papayes en production phare, bananes douces, bananes plantains, oignons, betteraves, poivrons et ciboulettes cultivés au Togo chez Opp's Farm.",
+      "Fruits et cultures bio, frais et locaux : papayes, bananes, oignons, betteraves, poivrons et ciboulettes cultivés au Togo chez Opp's Farm.",
   },
   '/elevage': {
     title: "Opp's Farm Togo",
     description:
-      "Volailles fermières, œufs frais, pintades, caprins et lapins élevés en plein air au Togo chez Opp's Farm.",
+      "Poules, poulets fermiers, pintades, porcs Large White, Landrace, Duroc et chèvres élevés en plein air au Togo chez Opp's Farm.",
   },
   '/stages': {
     title: "Opp's Farm Togo",
     description:
       "Postulez pour un stage d'observation, technique ou de fin d'études au sein de la ferme agricole Opp's Farm au Togo.",
+  },
+  '/candidature-stage': {
+    title: "Candidature de stage — Opp's Farm Togo",
+    description:
+      "Remplissez le formulaire de candidature pour effectuer un stage agricole chez Opp's Farm au Togo.",
+  },
+  '/candidature-confirmee': {
+    title: "Candidature reçue — Opp's Farm Togo",
+    description:
+      "Votre candidature de stage a bien été reçue par Opp's Farm.",
   },
   '/a-propos': {
     title: "Opp's Farm Togo",
@@ -78,9 +119,9 @@ export const FARM_PRODUCTS: FarmProduct[] = [
     id: 'cult-papayes',
     department: 'cultures',
     category: 'Fruits',
-    name: 'Papayes fermières (Production phare)',
+    name: 'Papayes Maradona (Production phare)',
     shortDescription:
-      'Notre culture vedette : papayes sucrées, charnues et récoltées à maturité optimale pour la consommation directe, les hôtels et la transformation.',
+      'Variété Maradona : papayes sucrées, charnues et récoltées à maturité optimale pour la consommation directe, les hôtels et la transformation.',
     fullDescription:
       'Production phare d’Opp’s Farm, nos vergers de papayers sont conduits avec apport régulier de compost organique et irrigation maîtrisée. Les fruits offrent une chair ferme, parfumée et régulière tout au long de l’année pour les particuliers, restaurants et revendeurs.',
     priceLabel: 'Prix sur demande',
@@ -88,18 +129,77 @@ export const FARM_PRODUCTS: FarmProduct[] = [
     availability: 'Récolte continue toute l’année — lots pros et particuliers',
     practice: 'Culture phare conduite au compost de ferme & irrigation goutte-à-goutte',
     illustration: 'papaya',
-    featuredImage: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.27__3__e54ed2d6.jpeg',
-    photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.27__3__e54ed2d6.jpeg',
+    featuredImage: maradona1,
+    photoUrl: maradona1,
     galleryImages: [
-      '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.27__3__e54ed2d6.jpeg',
-      '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.28_f9ec0eed.jpeg',
-      '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.27__2__a7e11530.jpeg',
-      '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.34_ee4e50f7.jpeg',
-      '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.29__1__329098e8.jpeg',
-      '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.29_ddd0d157.jpeg',
-      '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.36_c7c7235b.jpeg',
+      maradona1,
+      maradona2,
+      maradona3,
     ],
     featured: true,
+  },
+  {
+    id: 'cult-papayes-solo',
+    department: 'cultures',
+    category: 'Fruits',
+    name: 'Papayes Solo',
+    shortDescription:
+      'Variété Solo de petit à moyen calibre, très sucrée et appréciée pour sa chair fine et sa consommation individuelle.',
+    fullDescription:
+      'Nos papayes Solo sont sélectionnées pour leur taille régulière, leur chair tendre et leur goût sucré. Elles conviennent particulièrement aux ménages, hôtels, jus frais et paniers de fruits.',
+    priceLabel: 'Prix sur demande',
+    packaging: 'Cagettes de 10 kg ou vente à l’unité',
+    availability: 'Disponible selon les récoltes',
+    practice: 'Papayers conduits au compost de ferme & irrigation maîtrisée',
+    illustration: 'papaya',
+    featuredImage: solo1,
+    photoUrl: solo1,
+    galleryImages: [
+      solo1,
+      solo2,
+    ],
+  },
+  {
+    id: 'cult-papayes-vega',
+    department: 'cultures',
+    category: 'Fruits',
+    name: 'Papayes Vega',
+    shortDescription:
+      'Variété Vega au fruit généreux, à la chair ferme et au rendement adapté aux commandes régulières.',
+    fullDescription:
+      'Nos papayes Vega sont récoltées au stade convenable pour une tenue fiable pendant le transport. Leur chair ferme les rend adaptées aux restaurateurs, revendeurs et achats en volume.',
+    priceLabel: 'Prix sur demande',
+    packaging: 'Cagettes protégées de 10 kg ou 20 kg',
+    availability: 'Récolte sur réservation',
+    practice: 'Culture au compost organique & irrigation goutte-à-goutte',
+    illustration: 'papaya',
+    featuredImage: vega1,
+    photoUrl: vega1,
+    galleryImages: [
+      vega1,
+      vega2,
+    ],
+  },
+  {
+    id: 'cult-papayes-red-royal',
+    department: 'cultures',
+    category: 'Fruits',
+    name: 'Papayes Red Royal',
+    shortDescription:
+      'Variété Red Royal reconnue pour sa chair rouge-orangé, son parfum fruité et sa qualité de dégustation.',
+    fullDescription:
+      'Les papayes Red Royal offrent une chair dense aux notes sucrées et une belle couleur à maturité. Triées avec soin, elles conviennent aux particuliers, restaurants, hôtels et marchés premium.',
+    priceLabel: 'Prix sur demande',
+    packaging: 'Cagettes calibrées de 10 kg ou vente à l’unité',
+    availability: 'Disponible selon la maturité des fruits',
+    practice: 'Production suivie au compost & irrigation maîtrisée',
+    illustration: 'papaya',
+    featuredImage: redRoyal1,
+    photoUrl: redRoyal1,
+    galleryImages: [
+      redRoyal1,
+      redRoyal2,
+    ],
   },
   {
     id: 'cult-bananes-douces',
@@ -249,92 +349,117 @@ export const FARM_PRODUCTS: FarmProduct[] = [
     ],
   },
 
-  /* ÉLEVAGE
+  // ÉLEVAGE
   {
     id: 'elev-poulet',
     department: 'elevage',
     category: 'Volaille',
-    name: 'Poulets fermiers élevés au sol & parcours',
+    name: 'Poules & poulets fermiers élevés au sol & parcours',
     shortDescription:
       'Volailles élevées avec alimentation équilibrée à base de céréales de la ferme et accès au parcours herbeux.',
     fullDescription:
       'Nos poulets bénéficient d’un élevage respectueux du bien-être animal : densité maîtrisée, litière sèche renouvelée, suivi vétérinaire régulier et alimentation sans activateurs de croissance.',
-    priceLabel: '4 500 FCFA / sujet',
+    priceLabel: 'Prix sur demande',
     packaging: 'Vif sur pied ou prêt à cuire sous vide (1,6 – 2,2 kg)',
     availability: 'Disponible chaque semaine sur réservation',
     practice: 'Parcours extérieur & rations à base de maïs ferme',
     illustration: 'chicken',
-    featuredImage: '/assets/aistudio/opps-farm-elevage.jpg',
-    photoUrl: '/assets/aistudio/opps-farm-elevage.jpg',
+    featuredImage: poulePoulet1,
+    photoUrl: poulePoulet1,
     galleryImages: [
-      '/assets/aistudio/opps-farm-elevage.jpg',
+      poulePoulet1,
     ],
-    featured: true,
-  },
-  {
-    id: 'elev-oeufs',
-    department: 'elevage',
-    category: 'Œufs & Produits',
-    name: 'Œufs frais de poules pondeuses',
-    shortDescription:
-      'Œufs extra-frais à jaune coloré ramassés deux fois par jour, calibrés et conditionnés en plateaux.',
-    fullDescription:
-      'Issus de poules pondeuses nourries avec nos propres céréales et compléments minéraux naturels. Traçabilité claire de la date de ponte pour les boulangeries, hôtels et familles.',
-    priceLabel: '2 400 FCFA / plateau (30)',
-    packaging: 'Plateaux de 30 œufs ou cartons de 12 plateaux',
-    availability: 'Ramassage quotidien — stock continu',
-    practice: 'Poulailler ventilé & suivi sanitaire strict',
-    illustration: 'eggs',
-    featuredImage: '/src/assets/images/togo_elevage_livestock_1796809665801.jpg',
     featured: true,
   },
   {
     id: 'elev-pintades',
     department: 'elevage',
     category: 'Volaille',
-    name: 'Pintades fermières traditionnelles',
+    name: 'Pintades fermières élevées au parcours',
     shortDescription:
-      'Chair fine et savoureuse élevée en semi-liberté pour les tables gastronomiques et événements.',
+      'Pintades élevées en semi-liberté avec accès au parcours, ombre naturelle et alimentation locale.',
     fullDescription:
-      'Élevées pendant 14 semaines minimum sur parcours ombragé, nos pintades offrent une viande ferme appréciée des chefs et des particuliers.',
-    priceLabel: '5 500 FCFA / sujet',
-    packaging: 'Vif ou préparé sur commande',
-    availability: 'Lots disponibles sur réservation',
-    practice: 'Élevage extensif en semi-liberté',
+      'Nos pintades sont conduites dans des conditions soignées, avec des abris ventilés, une alimentation adaptée à base de céréales locales et un suivi sanitaire régulier.',
+    priceLabel: 'Prix sur demande',
+    packaging: 'Vif sur pied ou préparation sur commande',
+    availability: 'Disponible sur réservation',
+    practice: 'Élevage en semi-liberté & suivi vétérinaire',
     illustration: 'guinea-fowl',
-    featuredImage: '/src/assets/images/togo_elevage_livestock_1796809665801.jpg',
+    featuredImage: pintade1,
+    photoUrl: pintade1,
+    galleryImages: [pintade1],
   },
   {
-    id: 'elev-caprins',
+    id: 'elev-large-white',
     department: 'elevage',
-    category: 'Ovins & Caprins',
-    name: 'Cabris & Moutons élevés au pâturage',
+    category: 'Porcs',
+    name: 'Porcs Large White',
     shortDescription:
-      'Troupeau conduit en pâturage tournant avec fourrages cultivés sur l’exploitation et suivi zootechnique.',
+      'Porcs rustiques à forte croissance, adaptés à une production locale régulière de viande.',
     fullDescription:
-      'Nos petits ruminants pâturent sur des parcelles fourragères dédiées et reçoivent un complément de son et résidus de récolte sains. Suivi vaccinal et prophylaxie à jour.',
+      'Élevés dans des porcheries ventilées avec une alimentation équilibrée à base de céréales locales. Suivi sanitaire, hygiène des locaux et bien-être animal assurés tout au long de l’élevage.',
     priceLabel: 'Prix sur demande',
-    packaging: 'Vente sur pied à l’exploitation (visite possible)',
+    packaging: 'Vif sur pied ou préparation sur commande',
+    availability: 'Disponible sur réservation',
+    practice: 'Alimentation locale & suivi vétérinaire',
+    illustration: 'pig',
+    featuredImage: porcLargeWhite1,
+    photoUrl: porcLargeWhite1,
+    galleryImages: [porcLargeWhite1],
+  },
+  {
+    id: 'elev-landrace',
+    department: 'elevage',
+    category: 'Porcs',
+    name: 'Porcs Landrace',
+    shortDescription:
+      'Porcs Landrace appréciés pour leur développement corporel et leur aptitude à la reproduction.',
+    fullDescription:
+      'Nos porcs Landrace bénéficient d’abris propres, d’une ration adaptée et d’un suivi zootechnique régulier pour fournir des sujets vigoureux aux particuliers et éleveurs.',
+    priceLabel: 'Prix sur demande',
+    packaging: 'Reproducteurs ou sujets de chair sur commande',
+    availability: 'Sur réservation',
+    practice: 'Porcherie ventilée & ration équilibrée',
+    illustration: 'pig',
+    featuredImage: porcLandrace1,
+    photoUrl: porcLandrace1,
+    galleryImages: [porcLandrace1],
+  },
+  {
+    id: 'elev-duroc',
+    department: 'elevage',
+    category: 'Porcs',
+    name: 'Porcs Duroc',
+    shortDescription:
+      'Porcs Duroc robustes recherchés pour la qualité, la tendreté et la saveur de leur viande.',
+    fullDescription:
+      'Élevage soigné avec parcours, abris ombragés, eau disponible en permanence et alimentation à base de céréales locales complétée selon les besoins.',
+    priceLabel: 'Prix sur demande',
+    packaging: 'Vif sur pied ou préparation sur commande',
+    availability: 'À réserver selon les lots',
+    practice: 'Élevage robuste & alimentation locale',
+    illustration: 'pig',
+    featuredImage: porcDuroc1,
+    photoUrl: porcDuroc1,
+    galleryImages: [porcDuroc1],
+  },
+  {
+    id: 'elev-chevres',
+    department: 'elevage',
+    category: 'Caprins',
+    name: 'Chèvres élevées au pâturage',
+    shortDescription:
+      'Chèvres locales élevées au pâturage avec fourrages frais et suivi vétérinaire.',
+    fullDescription:
+      'Nos chèvres pâturent sur des parcelles fourragères naturelles et reçoivent une alimentation complémentaire adaptée. Elles sont suivies pour la reproduction, la santé et la qualité des sujets.',
+    priceLabel: 'Prix sur demande',
+    packaging: 'Chèvres et chevrettes disponibles sur pied',
     availability: 'Toute l’année sur rendez-vous',
     practice: 'Pâturage tournant & fourrages locaux',
     illustration: 'goat',
-    featuredImage: '/src/assets/images/togo_elevage_livestock_1796809665801.jpg',
-  },
-  {
-    id: 'elev-lapins',
-    department: 'elevage',
-    category: 'Cuniculture',
-    name: 'Lapins de chair & Reproducteurs',
-    shortDescription:
-      'Cuniculture propre et rationalisée fournissant une viande maigre de qualité et des reproducteurs sélectionnés.',
-    fullDescription:
-      'Nos clapiers ventilés accueillent des lignées sélectionnées nourries de granulés équilibrés et de fourrages verts séchés (moringa, herbe de Guinée).',
-    priceLabel: '4 000 FCFA / sujet',
-    packaging: 'Vif ou préparé — lots reproducteurs sur devis',
-    availability: 'Disponible chaque quinzaine',
-    practice: 'Clapiers hygiéniques & fourrages séchés',
-    illustration: 'rabbit',
-    featuredImage: '/src/assets/images/togo_elevage_livestock_1796809665801.jpg',
+    featuredImage: chevre1,
+    photoUrl: chevre1,
+    galleryImages: [chevre1],
   },
   {
     id: 'elev-fumier',
@@ -350,9 +475,10 @@ export const FARM_PRODUCTS: FarmProduct[] = [
     availability: 'Disponible en continu selon stock maturé',
     practice: 'Économie circulaire culture–élevage',
     illustration: 'goat-milk',
-    featuredImage: '/src/assets/images/togo_farm_landscape_1796809665707.jpg',
+    featuredImage: compostFumier1,
+    photoUrl: compostFumier1,
+    galleryImages: [compostFumier1],
   },
-  */
 ];
 
 export const INTERNSHIP_TRACKS: InternshipTrack[] = [
@@ -490,7 +616,7 @@ export const FARM_GALLERY: GalleryPhoto[] = [
   {
     id: 'gal-5',
     title: 'Parcours plein air d’élevage',
-    caption: 'Volailles locales, pintades et cabris élevés en plein air au Togo avec abris ventilés.',
+    caption: 'Volailles locales, pintades et chèvres élevées en plein air au Togo avec abris ventilés.',
     category: 'Élevage',
     src: '/src/assets/images/togo_elevage_livestock_1796809665801.jpg',
     alt: 'Poules locales, pintades et chèvres pâturant chez Opp’s Farm au Togo',

@@ -3,6 +3,8 @@ export type StaticPageRoute =
   | '/cultures'
   | '/elevage'
   | '/stages'
+  | '/candidature-stage'
+  | '/candidature-confirmee'
   | '/a-propos'
   | '/contact'
   | '/mentions-legales';
@@ -20,6 +22,7 @@ export type ProductIllustrationKind =
   | 'peppers'
   | 'chives'
   | 'chicken'
+  | 'pig'
   | 'eggs'
   | 'guinea-fowl'
   | 'goat'
