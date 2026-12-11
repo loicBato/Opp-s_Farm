@@ -405,7 +405,7 @@ export function StagesPage({ onNavigate, showApplicationForm = false }: StagesPa
               {/* Optional CV Upload (EF-20) */}
               <div className="space-y-1.5">
                 <label htmlFor="stage-cv" className="block text-sm font-medium text-[#14231B]">
-                  Joindre votre CV (facultatif — PDF, DOC, DOCX · max 5 Mo)
+                  Joindre votre CV (facultatif - PDF · max 5 Mo)
                 </label>
                 <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-lg border border-dashed border-[#B0C4B4] bg-[#FAFBF9]">
                   <label

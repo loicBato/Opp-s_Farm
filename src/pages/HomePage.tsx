@@ -279,13 +279,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
               <motion.button
                 type="button"
-                onClick={() => onNavigate('/contact')}
+                onClick={() => onNavigate('/candidature-stage')}
                 whileHover={{ y: -2, scale: 1.015 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
                 className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-white/45 bg-black/30 text-white text-sm font-medium hover:bg-white/10 transition-colors sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D281A] focus-visible:ring-white"
               >
-                <span>Contacter la ferme</span>
+                <span>Demande de stage</span>
                 <ArrowRight
                   className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-1"
                   aria-hidden="true"
