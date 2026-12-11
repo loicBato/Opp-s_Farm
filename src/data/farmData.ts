@@ -87,12 +87,12 @@ export const PAGE_METADATA: Record<StaticPageRoute, { title: string; description
       "Postulez pour un stage d'observation, technique ou de fin d'études au sein de la ferme agricole Opp's Farm au Togo.",
   },
   '/candidature-stage': {
-    title: "Candidature de stage — Opp's Farm Togo",
+    title: "Opp's Farm Togo",
     description:
       "Remplissez le formulaire de candidature pour effectuer un stage agricole chez Opp's Farm au Togo.",
   },
   '/candidature-confirmee': {
-    title: "Candidature reçue — Opp's Farm Togo",
+    title: "Opp's Farm Togo",
     description:
       "Votre candidature de stage a bien été reçue par Opp's Farm.",
   },

@@ -72,7 +72,7 @@ export default function App() {
       const productId = currentRoute.slice('/produit/'.length);
       const product = FARM_PRODUCTS.find((p) => p.id === productId);
       if (product) {
-        title = `${product.name} — Opp's Farm Togo`;
+        title = `${product.name} - Opp's Farm Togo`;
         description = product.shortDescription;
       }
     } else {
