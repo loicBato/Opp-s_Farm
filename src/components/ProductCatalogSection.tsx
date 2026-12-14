@@ -11,7 +11,6 @@ interface ProductCatalogSectionProps {
   bannerImage: string;
   bannerAlt: string;
   products: FarmProduct[];
-  spotlightProduct?: FarmProduct;
   onSelectProduct: (productId: string, photoIndex?: number) => void;
 }
 
@@ -23,7 +22,6 @@ export function ProductCatalogSection({
   bannerImage,
   bannerAlt,
   products,
-  spotlightProduct,
   onSelectProduct,
 }: ProductCatalogSectionProps) {
   const categories = useMemo(() => {
@@ -84,119 +82,6 @@ export function ProductCatalogSection({
           />
         </motion.div>
       </section>
-
-      {/* Flagship Product Spotlight (e.g., Papayes) */}
-      {spotlightProduct && (
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-          aria-label={`Produit mis en avant : ${spotlightProduct.name}`}
-          className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl bg-[#EEF3EE] border border-[#BFD3C4] overflow-hidden"
-        >
-          <div className="lg:col-span-5 relative w-full aspect-[4/3] lg:aspect-auto bg-white border-b lg:border-b-0 lg:border-r border-[#DCE5DD] overflow-hidden">
-            <button
-              type="button"
-              onClick={() => onSelectProduct(spotlightProduct.id, 0)}
-              aria-label={`Voir la fiche de ${spotlightProduct.name}`}
-              className="group block w-full h-full text-left"
-            >
-              {spotlightProduct.photoUrl ? (
-                <FarmImage
-                  src={spotlightProduct.photoUrl}
-                  alt={spotlightProduct.name}
-                  priority
-                  className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-              ) : (
-                <ProductIllustration kind={spotlightProduct.illustration} className="w-full h-full" />
-              )}
-            </button>
-          </div>
-
-          <div className="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-center space-y-4">
-            <p className="text-xs font-semibold text-[#B85D19]">
-              Culture mise en avant · {spotlightProduct.category}
-            </p>
-            <div className="flex flex-wrap gap-2" aria-label="Qualités du produit">
-              {['Bio', 'Frais', 'Local'].map((quality) => (
-                <span
-                  key={quality}
-                  className="rounded-full border border-[#BFD3C4] bg-white px-3 py-1 text-xs font-semibold text-[#286E4B]"
-                >
-                  {quality}
-                </span>
-              ))}
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#14231B]">
-              {spotlightProduct.name}
-            </h2>
-            <p className="text-sm sm:text-base text-[#2A4234] leading-relaxed">
-              {spotlightProduct.fullDescription}
-            </p>
-
-            {/* Real mini thumbnail gallery for spotlight product */}
-            {spotlightProduct.galleryImages && spotlightProduct.galleryImages.length > 1 && (
-              <div className="grid grid-cols-4 gap-2 pt-1 max-w-md">
-                {spotlightProduct.galleryImages.slice(1, 5).map((imgUrl, idx) => (
-                  <div
-                    key={imgUrl}
-                    className="aspect-square rounded-lg overflow-hidden border border-[#C6D4C8] hover:border-[#16422C] transition-colors"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(spotlightProduct.id, idx + 1)}
-                      className="block w-full h-full"
-                    >
-                      <FarmImage
-                        src={imgUrl}
-                        alt={`${spotlightProduct.name} photo ${idx + 2}`}
-                        className="w-full h-full object-cover object-center"
-                      />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#486253]">
-              <span>{spotlightProduct.packaging}</span>
-              <span aria-hidden="true">·</span>
-              <span>{spotlightProduct.availability}</span>
-            </div>
-
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-              <motion.a
-                href={buildWhatsAppUrl(
-                  buildProductInquiryMessage(spotlightProduct)
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -1, scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
-                className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#B85D19] text-white text-sm font-medium text-center hover:bg-[#9A4B11] transition-colors sm:whitespace-nowrap"
-              >
-                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Commander sur WhatsApp</span>
-              </motion.a>
-              <motion.button
-                type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => onSelectProduct(spotlightProduct.id, 0)}
-                className="group min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#BFD3C4] bg-white text-sm font-medium text-[#16422C] hover:bg-[#FAFBF9] transition-colors sm:whitespace-nowrap"
-              >
-                <span>Voir la présentation complète</span>
-                <ArrowRight
-                  className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </motion.button>
-            </div>
-          </div>
-        </motion.section>
-      )}
 
       {/* Interactive Category Filter */}
       <section aria-label="Filtrer les produits par catégorie" className="space-y-6">
@@ -269,7 +154,7 @@ export function ProductCatalogSection({
                         <FarmImage
                           src={product.photoUrl}
                           alt={product.name}
-                          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                          className="w-full h-full object-cover object-center scale-105 transition-transform duration-500 ease-out group-hover:scale-110"
                         />
                       ) : (
                         <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105">
@@ -288,7 +173,7 @@ export function ProductCatalogSection({
                       </div>
                       {product.department === 'cultures' && (
                         <div className="flex flex-wrap gap-1.5" aria-label="Qualités du produit">
-                          {['Bio', 'Frais', 'Local'].map((quality) => (
+                          {['Naturel', 'Frais', 'Local'].map((quality) => (
                             <span
                               key={quality}
                               className="rounded-md border border-[#286E4B] bg-[#EEF3EE] px-3 py-1.5 text-xs font-bold text-[#16422C]"

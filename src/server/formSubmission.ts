@@ -7,6 +7,7 @@ interface FormPayload {
   contact?: unknown;
   subject?: unknown;
   educationLevel?: unknown;
+  trainingDomain?: unknown;
   internshipType?: unknown;
   duration?: unknown;
   message?: unknown;
@@ -133,6 +134,7 @@ export async function handleFormSubmission(
 
   if (formType === 'stage') {
     const educationLevel = cleanString(body.educationLevel, 120);
+    const trainingDomain = cleanString(body.trainingDomain, 160);
     const internshipType = cleanString(body.internshipType, 160);
     const duration = cleanString(body.duration, 80);
     const cvFileName = cleanString(body.cvFileName, 180);
@@ -142,8 +144,11 @@ export async function handleFormSubmission(
     if (educationLevel.length < 2) {
       return failure(400, 'Veuillez indiquer votre niveau d’études actuel.', 'educationLevel');
     }
+    if (trainingDomain.length < 2) {
+      return failure(400, 'Veuillez indiquer votre domaine de formation.', 'trainingDomain');
+    }
     if (internshipType.length < 2) {
-      return failure(400, 'Veuillez sélectionner le type de stage souhaité.', 'internshipType');
+      return failure(400, 'Veuillez indiquer le poste de stage visé.', 'internshipType');
     }
     if (duration.length < 2) {
       return failure(400, 'Veuillez préciser la durée souhaitée.', 'duration');
@@ -182,7 +187,8 @@ export async function handleFormSubmission(
 
     summaryTitle = `Candidature de stage : ${internshipType}`;
     extraLines.push(`Niveau d'études : ${educationLevel}`);
-    extraLines.push(`Stage visé : ${internshipType}`);
+    extraLines.push(`Domaine de formation : ${trainingDomain}`);
+    extraLines.push(`Poste de stage visé : ${internshipType}`);
     extraLines.push(`Durée souhaitée : ${duration}`);
   }
 
