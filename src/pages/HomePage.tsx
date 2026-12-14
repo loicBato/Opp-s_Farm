@@ -50,7 +50,7 @@ const ACTIVITIES: {
     number: '01',
     title: 'Cultures fruitières & maraîchères',
     summary:
-      'Fruits et cultures bio, frais et locaux : papayes, bananes, oignons, betteraves, poivrons et ciboulettes récoltés à maturité chez Opp’s Farm.',
+      'Fruits et cultures cultivés naturellement, frais et locaux : papayes, bananes, oignons, betteraves, poivrons et ciboulettes récoltés à maturité chez Opp’s Farm.',
     route: '/cultures',
     ctaLabel: 'Voir les cultures',
     image: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_09.13.28_f9ec0eed.jpeg',

@@ -57,6 +57,7 @@ export function StagesPage({ onNavigate, showApplicationForm = false }: StagesPa
   const [fullName, setFullName] = useState('');
   const [contact, setContact] = useState('');
   const [educationLevel, setEducationLevel] = useState('');
+  const [trainingDomain, setTrainingDomain] = useState('');
   const [internshipType, setInternshipType] = useState('Stage en agronomie');
   const [duration, setDuration] = useState('');
   const [message, setMessage] = useState('');
@@ -77,6 +78,7 @@ export function StagesPage({ onNavigate, showApplicationForm = false }: StagesPa
     fullName.trim().length >= 2 &&
     isContactValid &&
     educationLevel.length > 0 &&
+    trainingDomain.trim().length >= 2 &&
     internshipType.trim().length >= 2 &&
     duration.length > 0 &&
     message.trim().length >= 10 &&
@@ -124,8 +126,12 @@ export function StagesPage({ onNavigate, showApplicationForm = false }: StagesPa
       setErrorMsg('Veuillez indiquer votre niveau d’études actuel.');
       return;
     }
+    if (trainingDomain.trim().length < 2) {
+      setErrorMsg('Veuillez indiquer votre domaine de formation.');
+      return;
+    }
     if (!internshipType.trim()) {
-      setErrorMsg('Veuillez choisir le type de stage visé.');
+      setErrorMsg('Veuillez indiquer le poste de stage visé.');
       return;
     }
     if (duration.trim().length < 2) {
@@ -155,6 +161,7 @@ export function StagesPage({ onNavigate, showApplicationForm = false }: StagesPa
           fullName,
           contact,
           educationLevel,
+          trainingDomain,
           internshipType,
           duration,
           message,
@@ -369,6 +376,23 @@ export function StagesPage({ onNavigate, showApplicationForm = false }: StagesPa
                 </div>
 
                 <div className="space-y-1.5">
+                  <label htmlFor="stage-domain" className="block text-sm font-medium text-[#14231B]">
+                    Domaine de formation <span className="text-red-700">*</span>
+                  </label>
+                  <input
+                    id="stage-domain"
+                    type="text"
+                    required
+                    value={trainingDomain}
+                    onChange={(e) => setTrainingDomain(e.target.value)}
+                    placeholder="Ex. Agronomie, zootechnie"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#C6D4C8] bg-[#FAFBF9] text-sm text-[#14231B] focus:outline-none focus:ring-2 focus:ring-[#16422C]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
                   <label htmlFor="stage-duration" className="block text-sm font-medium text-[#14231B]">
                     Durée souhaitée <span className="text-red-700">*</span>
                   </label>
@@ -389,7 +413,7 @@ export function StagesPage({ onNavigate, showApplicationForm = false }: StagesPa
 
               <div className="space-y-1.5">
                 <label htmlFor="stage-type" className="block text-sm font-medium text-[#14231B]">
-                  Stage visé <span className="text-red-700">*</span>
+                  Le poste de stage visé <span className="text-red-700">*</span>
                 </label>
                 <input
                   id="stage-type"

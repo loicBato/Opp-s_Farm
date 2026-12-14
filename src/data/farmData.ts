@@ -1,12 +1,3 @@
-import maradona1 from '../assets/fruits/papayes/maradona/1.jpg';
-import maradona2 from '../assets/fruits/papayes/maradona/2.jpg';
-import maradona3 from '../assets/fruits/papayes/maradona/3.jpg';
-import solo1 from '../assets/fruits/papayes/solo/1.jpg';
-import solo2 from '../assets/fruits/papayes/solo/2.jpg';
-import vega1 from '../assets/fruits/papayes/vega/1.jpg';
-import vega2 from '../assets/fruits/papayes/vega/2.jpg';
-import redRoyal1 from '../assets/fruits/papayes/red-royal/1.jpg';
-import redRoyal2 from '../assets/fruits/papayes/red-royal/2.jpg';
 import poulePoulet1 from '../assets/poultry.jpg';
 import pintade1 from '../assets/elevage/pintades/1.jpg';
 import porcLargeWhite1 from '../assets/elevage/porcs/large-white/1.jpg';
@@ -23,6 +14,23 @@ import {
   StaticPageRoute,
   TestimonialItem,
 } from '../types/farm';
+
+const maradonaPhotos = [
+  '/assets/fruits/papayes/maradona/WhatsApp%20Image%202026-12-10%20at%2012.53.37.jpeg',
+  '/assets/fruits/papayes/maradona/WhatsApp%20Image%202026-12-10%20at%2012.53.37%20(1).jpeg',
+  '/assets/fruits/papayes/maradona/WhatsApp%20Image%202026-12-10%20at%2012.53.37%20(2).jpeg',
+];
+const soloPhotos = [
+  '/assets/fruits/papayes/solo/WhatsApp%20Image%202026-12-10%20at%2012.56.37.jpeg',
+  '/assets/fruits/papayes/solo/WhatsApp%20Image%202026-12-10%20at%2012.56.38.jpeg',
+];
+const vegaPhotos = [
+  '/assets/fruits/papayes/vega/WhatsApp%20Image%202026-12-10%20at%2012.54.42.jpeg',
+  '/assets/fruits/papayes/vega/WhatsApp%20Image%202026-12-10%20at%2012.54.42%20(1).jpeg',
+];
+const redRoyalPhotos = [
+  '/assets/fruits/papayes/red-royal/WhatsApp%20Image%202026-12-10%20at%2012.55.48.jpeg',
+];
 
 export const FARM_INFO = {
   name: "Opp's Farm",
@@ -69,12 +77,12 @@ export const PAGE_METADATA: Record<StaticPageRoute, { title: string; description
   '/': {
     title: "Opp's Farm Togo",
     description:
-      "Ferme agricole au Togo : fruits et cultures bio, frais et locaux comme les papayes et bananes, élevage responsable et accueil de stagiaires en agronomie chez Opp's Farm.",
+      "Ferme agricole au Togo : produits naturels, frais et locaux comme les papayes et bananes, élevage responsable et accueil de stagiaires en agronomie chez Opp's Farm.",
   },
   '/cultures': {
     title: "Opp's Farm Togo",
     description:
-      "Fruits et cultures bio, frais et locaux : papayes, bananes, oignons, betteraves, poivrons et ciboulettes cultivés au Togo chez Opp's Farm.",
+      "Fruits et cultures cultivés naturellement, frais et locaux : papayes, bananes, oignons, betteraves, poivrons et ciboulettes chez Opp's Farm au Togo.",
   },
   '/elevage': {
     title: "Opp's Farm Togo",
@@ -114,34 +122,30 @@ export const PAGE_METADATA: Record<StaticPageRoute, { title: string; description
 };
 
 export const FARM_PRODUCTS: FarmProduct[] = [
-  // CULTURES (Papayes mises en avant + bananes douces, bananes plantains, oignons, betteraves, poivrons, ciboulettes)
+  // CULTURES (Papayes et bananes phares, puis cultures maraîchères)
   {
     id: 'cult-papayes',
     department: 'cultures',
-    category: 'Fruits',
-    name: 'Papayes Maradona (Production phare)',
+    category: 'Papayes',
+    name: 'Papayes Maradona',
     shortDescription:
-      'Variété Maradona : papayes sucrées, charnues et récoltées à maturité optimale pour la consommation directe, les hôtels et la transformation.',
+      'Variété de papaye sucrée et charnue, récoltée à maturité pour la consommation directe, les hôtels et la transformation.',
     fullDescription:
-      'Production phare d’Opp’s Farm, nos vergers de papayers sont conduits avec apport régulier de compost organique et irrigation maîtrisée. Les fruits offrent une chair ferme, parfumée et régulière tout au long de l’année pour les particuliers, restaurants et revendeurs.',
+      'Nos papayers Maradona sont conduits avec un apport régulier de compost organique et une irrigation maîtrisée. Les fruits offrent une chair ferme et parfumée pour les particuliers, restaurants et revendeurs.',
     priceLabel: 'Prix sur demande',
     packaging: 'Cagettes protégées de 10 kg, 20 kg ou vente à l’unité',
     availability: 'Récolte continue toute l’année — lots pros et particuliers',
-    practice: 'Culture phare conduite au compost de ferme & irrigation goutte-à-goutte',
+    practice: 'Culture conduite au compost de ferme & irrigation goutte-à-goutte',
     illustration: 'papaya',
-    featuredImage: maradona1,
-    photoUrl: maradona1,
-    galleryImages: [
-      maradona1,
-      maradona2,
-      maradona3,
-    ],
+    featuredImage: maradonaPhotos[0],
+    photoUrl: maradonaPhotos[0],
+    galleryImages: maradonaPhotos,
     featured: true,
   },
   {
     id: 'cult-papayes-solo',
     department: 'cultures',
-    category: 'Fruits',
+    category: 'Papayes',
     name: 'Papayes Solo',
     shortDescription:
       'Variété Solo de petit à moyen calibre, très sucrée et appréciée pour sa chair fine et sa consommation individuelle.',
@@ -152,17 +156,14 @@ export const FARM_PRODUCTS: FarmProduct[] = [
     availability: 'Disponible selon les récoltes',
     practice: 'Papayers conduits au compost de ferme & irrigation maîtrisée',
     illustration: 'papaya',
-    featuredImage: solo1,
-    photoUrl: solo1,
-    galleryImages: [
-      solo1,
-      solo2,
-    ],
+    featuredImage: soloPhotos[0],
+    photoUrl: soloPhotos[0],
+    galleryImages: soloPhotos,
   },
   {
     id: 'cult-papayes-vega',
     department: 'cultures',
-    category: 'Fruits',
+    category: 'Papayes',
     name: 'Papayes Vega',
     shortDescription:
       'Variété Vega au fruit généreux, à la chair ferme et au rendement adapté aux commandes régulières.',
@@ -173,17 +174,14 @@ export const FARM_PRODUCTS: FarmProduct[] = [
     availability: 'Récolte sur réservation',
     practice: 'Culture au compost organique & irrigation goutte-à-goutte',
     illustration: 'papaya',
-    featuredImage: vega1,
-    photoUrl: vega1,
-    galleryImages: [
-      vega1,
-      vega2,
-    ],
+    featuredImage: vegaPhotos[0],
+    photoUrl: vegaPhotos[0],
+    galleryImages: vegaPhotos,
   },
   {
     id: 'cult-papayes-red-royal',
     department: 'cultures',
-    category: 'Fruits',
+    category: 'Papayes',
     name: 'Papayes Red Royal',
     shortDescription:
       'Variété Red Royal reconnue pour sa chair rouge-orangé, son parfum fruité et sa qualité de dégustation.',
@@ -194,17 +192,14 @@ export const FARM_PRODUCTS: FarmProduct[] = [
     availability: 'Disponible selon la maturité des fruits',
     practice: 'Production suivie au compost & irrigation maîtrisée',
     illustration: 'papaya',
-    featuredImage: redRoyal1,
-    photoUrl: redRoyal1,
-    galleryImages: [
-      redRoyal1,
-      redRoyal2,
-    ],
+    featuredImage: redRoyalPhotos[0],
+    photoUrl: redRoyalPhotos[0],
+    galleryImages: redRoyalPhotos,
   },
   {
     id: 'cult-bananes-douces',
     department: 'cultures',
-    category: 'Fruits',
+    category: 'Bananes',
     name: 'Bananes douces',
     shortDescription:
       'Régimes et mains de bananes douces parfumées, cueillies au bon stade de maturité pour une tenue naturelle.',
@@ -226,7 +221,7 @@ export const FARM_PRODUCTS: FarmProduct[] = [
   {
     id: 'cult-bananes-plantains',
     department: 'cultures',
-    category: 'Fruits',
+    category: 'Bananes',
     name: 'Bananes plantains',
     shortDescription:
       'Grands régimes de bananes plantains charnues adaptées à la restauration, à la vente en gros et à la cuisine familiale.',
