@@ -103,9 +103,10 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DCE5DD] text-[#16422C] hover:bg-[#EEF3EE] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16422C]"
+              className="lg:hidden inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#16422C] bg-[#16422C] px-3 text-white hover:bg-[#1E563A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#16422C]"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+              <span className="text-sm font-semibold">{mobileMenuOpen ? 'Fermer' : 'Menu'}</span>
             </button>
           </div>
         </div>
@@ -114,7 +115,7 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
         {mobileMenuOpen && (
           <div
             id="mobile-navigation-drawer"
-            className="lg:hidden border-t border-[#DCE5DD] bg-[#FAFBF9] px-4 py-4 space-y-2"
+            className="lg:hidden absolute left-0 right-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[#DCE5DD] bg-[#FAFBF9] px-4 py-4 shadow-xl space-y-2"
           >
             <nav aria-label="Navigation mobile" className="flex flex-col gap-1">
               {[...NAV_ITEMS, { route: '/contact' as PageRoute, label: 'Contact' }].map((item) => {
@@ -161,6 +162,15 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
           </div>
         )}
       </header>
+
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          aria-label="Fermer le menu"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-x-0 bottom-0 top-14 z-30 bg-[#0D281A]/35 md:top-16 lg:hidden"
+        />
+      )}
 
       {/* Main Content */}
       <main className="flex-1">{children}</main>
