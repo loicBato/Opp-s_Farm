@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -23,6 +23,9 @@ import {
 import { PageRoute } from '../types/farm';
 import { FarmImage, OppsFarmLogo, ProductIllustration } from '../components/BotanicalVisuals';
 import tiktokLogo from '../assets/R.png';
+import newYearBanner1 from '../assets/images/bandeau.jpeg';
+import newYearBanner2 from '../assets/images/bandeau3.jpeg';
+import newYearBanner3 from '../assets/images/bandeau4.jpeg';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, options?: { photoIndex?: number }) => void;
@@ -35,6 +38,21 @@ const TRUST_PILLARS = [
   'Qualité & confiance',
   'Stages & transmission',
   'Au rythme de la nature',
+];
+
+const NEW_YEAR_BANNERS = [
+  {
+    src: newYearBanner1,
+    alt: 'Bandeau de vœux de Bonne et Heureuse Année 2027 d’Opp’s Farm',
+  },
+  {
+    src: newYearBanner2,
+    alt: 'Bandeau de vœux de Bonne et Heureuse Année 2027 d’Opp’s Farm',
+  },
+  {
+    src: newYearBanner3,
+    alt: 'Bandeau de vœux de Bonne et Heureuse Année 2027 d’Opp’s Farm',
+  },
 ];
 
 const ACTIVITIES: {
@@ -83,6 +101,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     (p) => p.featured && p.department === 'cultures'
   ).slice(0, 4);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const [newYearBannerIndex, setNewYearBannerIndex] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
   const activitiesRef = useRef<HTMLElement>(null);
   const galleryPreviewRef = useRef<HTMLDivElement>(null);
@@ -96,6 +115,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const selectedPhoto =
     selectedPhotoIndex !== null ? FARM_GALLERY[selectedPhotoIndex] ?? null : null;
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const interval = window.setInterval(() => {
+      setNewYearBannerIndex((current) => (current + 1) % NEW_YEAR_BANNERS.length);
+    }, 7000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const showPreviousNewYearBanner = () => {
+    setNewYearBannerIndex((current) =>
+      current === 0 ? NEW_YEAR_BANNERS.length - 1 : current - 1
+    );
+  };
+
+  const showNextNewYearBanner = () => {
+    setNewYearBannerIndex((current) => (current + 1) % NEW_YEAR_BANNERS.length);
+  };
+
   const handleSelectGalleryPhoto = (index: number) => {
     setSelectedPhotoIndex(index);
     requestAnimationFrame(() => {
@@ -105,8 +144,73 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div>
+      {/* Temporary 2027 New Year banner replacing the first homepage hero */}
+      <section
+        aria-labelledby="new-year-heading"
+        className="relative bg-[#0D281A] border-b border-[#1E4731]"
+      >
+        <h1 id="new-year-heading" className="sr-only">
+          Vœux de Bonne et Heureuse Année 2027 d’Opp’s Farm
+        </h1>
+        <div
+          className="relative h-[clamp(220px,52vw,620px)] overflow-hidden"
+          aria-live="polite"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={newYearBannerIndex}
+              initial={{ opacity: 0, scale: 1.015 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <img
+                src={NEW_YEAR_BANNERS[newYearBannerIndex].src}
+                alt={NEW_YEAR_BANNERS[newYearBannerIndex].alt}
+                className="w-full h-full object-contain"
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          <button
+            type="button"
+            onClick={showPreviousNewYearBanner}
+            aria-label="Afficher le bandeau précédent"
+            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 h-11 w-11 inline-flex items-center justify-center rounded-full bg-[#0D281A]/85 text-white border border-white/40 hover:bg-[#16422C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3CE49]"
+          >
+            <ArrowLeft className="w-5 h-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={showNextNewYearBanner}
+            aria-label="Afficher le bandeau suivant"
+            className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 h-11 w-11 inline-flex items-center justify-center rounded-full bg-[#0D281A]/85 text-white border border-white/40 hover:bg-[#16422C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3CE49]"
+          >
+            <ArrowRight className="w-5 h-5" aria-hidden="true" />
+          </button>
+
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-[#0D281A]/80 px-3 py-2">
+            {NEW_YEAR_BANNERS.map((banner, index) => (
+              <button
+                key={banner.src}
+                type="button"
+                onClick={() => setNewYearBannerIndex(index)}
+                aria-label={`Afficher le bandeau ${index + 1}`}
+                aria-current={index === newYearBannerIndex ? 'true' : undefined}
+                className={`h-2.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3CE49] ${
+                  index === newYearBannerIndex
+                    ? 'w-7 bg-[#F3CE49]'
+                    : 'w-2.5 bg-white/65 hover:bg-white'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 1. Full-Bleed Editorial Poster Hero */}
-      <section ref={heroRef} className="relative overflow-hidden bg-[#0D281A] text-white">
+      <section ref={heroRef} className="hidden relative overflow-hidden bg-[#0D281A] text-white">
         {/* Background Agricultural Photography: stacked cleanly on mobile, split left/right on sm+ */}
         <motion.div
           style={{ y: heroBgY }}

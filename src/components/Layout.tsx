@@ -4,6 +4,8 @@ import { FARM_INFO, buildWhatsAppUrl } from '../data/farmData';
 import { PageRoute } from '../types/farm';
 import { OppsFarmLogo } from './BotanicalVisuals';
 import tiktok from '../assets/R.png';
+import miniNewYearBanner1 from '../assets/images/minibande.jpeg';
+import miniNewYearBanner2 from '../assets/images/minibande2.jpeg';
 
 interface LayoutProps {
   currentRoute: PageRoute;
@@ -17,6 +19,18 @@ const NAV_ITEMS: { route: PageRoute; label: string }[] = [
   { route: '/elevage', label: 'Élevage' },
   { route: '/stages', label: 'Stages' },
   { route: '/a-propos', label: 'À propos' },
+];
+
+const MINI_BANNER_ROUTE_ORDER: PageRoute[] = [
+  '/',
+  '/cultures',
+  '/elevage',
+  '/stages',
+  '/candidature-stage',
+  '/candidature-confirmee',
+  '/a-propos',
+  '/contact',
+  '/mentions-legales',
 ];
 
 export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
@@ -34,6 +48,16 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
   const whatsappGeneralUrl = buildWhatsAppUrl(
     "Bonjour Opp's Farm, je souhaite obtenir des informations sur vos produits et activités."
   );
+
+  const routeOrderIndex = MINI_BANNER_ROUTE_ORDER.indexOf(currentRoute);
+  const miniNewYearBanner =
+    routeOrderIndex >= 0
+      ? routeOrderIndex % 2 === 0
+        ? miniNewYearBanner1
+        : miniNewYearBanner2
+      : currentRoute.startsWith('/produit/')
+        ? miniNewYearBanner2
+        : miniNewYearBanner1;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFBF9] text-[#14231B] overflow-x-clip">
@@ -174,6 +198,20 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
 
       {/* Main Content */}
       <main className="flex-1">{children}</main>
+
+      {/* Temporary 2027 New Year mini-banner at the end of each page */}
+      <section
+        aria-label="Vœux de Bonne et Heureuse Année 2027 d’Opp’s Farm"
+        className="bg-[#FAFBF9] border-t border-[#DCE5DD]"
+      >
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 sm:py-7">
+          <img
+            src={miniNewYearBanner}
+            alt="Vœux de Bonne et Heureuse Année 2027 d’Opp’s Farm"
+            className="w-full h-auto rounded-lg sm:rounded-xl shadow-sm"
+          />
+        </div>
+      </section>
 
       {/* Footer (EF-04, EF-31, ENF-09) */}
       <footer className="bg-[#0D281A] text-[#E6EFE8] border-t border-[#1E4731]">
